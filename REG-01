@@ -1,0 +1,9 @@
+def test_create_task_basic_functionality():
+    service = TaskService()
+    task_id = service.create_task("Test task", "Test description")
+    
+    task = service.get_task(task_id)
+    assert task is not None
+    assert task.title == "Test task"
+    assert task.status == "todo"
+    assert task.id == task_id
