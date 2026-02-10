@@ -1,0 +1,9 @@
+def test_invalid_status_validation():
+    service = TaskService()
+    task_id = service.create_task("Test task", "Description")
+    
+    with pytest.raises(ValueError) as exc_info:
+        service.update_status(task_id, "invalid_status_value")
+    
+    task = service.get_task(task_id)
+    assert task.status == "todo"
